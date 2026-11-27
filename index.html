@@ -4,17 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alexey Popek | Portfolio SIO SLAM</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- ÉCRAN DE CHARGEMENT (engrenages) -->
+    <div id="loader">
+        <div class="gearbox">
+            <div class="overlay"></div>
+            <div class="gear one ccw">
+                <div class="gear-inner"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+            </div>
+            <div class="gear two cw">
+                <div class="gear-inner"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+            </div>
+            <div class="gear three ccw">
+                <div class="gear-inner"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+            </div>
+            <div class="gear four large ccw slow">
+                <div class="gear-inner">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+        </div>
+        <p class="loader-text">Mise en route…</p>
+    </div>
+
+    <!-- NAVBAR (les liens ne s'affichent que sur petit écran, là où l'ascenseur est masqué) -->
     <nav class="navbar">
-        <div class="logo">ALEXEY<span>.</span></div>
+        <div class="logo"><i class="fas fa-cog logo-cog"></i> ALEXEY<span>.</span></div>
+        <span class="nav-tag">Portfolio · BTS SIO SLAM</span>
         <ul class="nav-links">
             <li><a href="#home">Accueil</a></li>
             <li><a href="#skills">Compétences</a></li>
@@ -26,17 +51,87 @@
         </a>
     </nav>
 
+    <!-- ASCENSEUR STEAMPUNK -->
+    <aside class="lift" id="lift" aria-label="Ascenseur de navigation">
+
+        <!-- Tête : manomètre + engrenages + soupape -->
+        <div class="lift-head">
+            <i class="fas fa-cog head-cog hc1" id="cogA"></i>
+            <i class="fas fa-cog head-cog hc2" id="cogB"></i>
+            <div class="lift-vent"></div>
+            <svg class="gauge" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="47" fill="#0d0804" stroke="#c9a15a" stroke-width="4"/>
+                <circle cx="50" cy="50" r="41" fill="#1b130c" stroke="#5b4220" stroke-width="1.5"/>
+                <path d="M83.83 37.69 A36 36 0 0 1 81.18 68" fill="none" stroke="#b5432b" stroke-width="4" stroke-linecap="round"/>
+                <g id="gaugeTicks"></g>
+                <text id="gaugeTxt" x="50" y="84" text-anchor="middle" font-family="Cinzel, serif" font-size="12" fill="#e6c98a">0%</text>
+                <g id="gaugeNeedle">
+                    <line x1="50" y1="54" x2="50" y2="17" stroke="#e6c98a" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <circle cx="50" cy="50" r="5" fill="#c9a15a" stroke="#3a2a14" stroke-width="1.5"/>
+                <ellipse cx="38" cy="30" rx="18" ry="9" fill="rgba(255,255,255,0.07)" transform="rotate(-25 38 30)"/>
+            </svg>
+        </div>
+
+        <!-- Cage de l'ascenseur -->
+        <div class="lift-shaft" id="liftShaft">
+            <div class="lift-pipe p-left"></div>
+            <div class="lift-pipe p-right"></div>
+
+            <a href="#home"     class="lift-floor" data-target="home"     data-code="RDC"><b>0</b><span>Accueil</span></a>
+            <a href="#skills"   class="lift-floor" data-target="skills"   data-code="1"><b>1</b><span>Compétences</span></a>
+            <a href="#synthese" class="lift-floor" data-target="synthese" data-code="2"><b>2</b><span>Synthèse</span></a>
+            <a href="#projects" class="lift-floor" data-target="projects" data-code="3"><b>3</b><span>Projets</span></a>
+
+            <div class="lift-cable"></div>
+            <div class="lift-cabin open" id="liftCabin">
+                <div class="cab-lamp"></div>
+                <div class="lift-car">
+                    <div class="cab-display" id="cabDisplay">RDC</div>
+                    <i class="fas fa-cog car-cog"></i>
+                    <div class="door l"></div>
+                    <div class="door r"></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- HERO -->
     <section id="home" class="hero">
+
+        <!-- Engrenages décoratifs (discrets) -->
+        <div class="deco-gear d1">
+            <div class="gear large solo ccw slow">
+                <div class="gear-inner">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+        </div>
+        <div class="deco-gear d2">
+            <div class="gear large solo cw slow">
+                <div class="gear-inner">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+        </div>
+        <div class="deco-gear d3">
+            <div class="gear solo ccw">
+                <div class="gear-inner"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+            </div>
+        </div>
+
         <div class="hero-content" data-aos="fade-up">
             <span class="badge">Étudiant BTS SIO SLAM (2ème année)</span>
             <h1 class="main-title">Alexey <span class="logo-fix">Popek</span></h1>
             <h2>Futur Développeur Web & Mobile</h2>
             <p style="max-width: 600px;">
-                Passionné par la technologie et la programmation. Basé à Auzielle, 
-                je me spécialise dans le scripting Python et le développement de solutions 
+                Passionné par la technologie et la programmation. Basé à Auzielle,
+                je me spécialise dans le scripting Python et le développement de solutions
                 dynamiques avec bases de données SQL.
             </p>
-            
+
             <div class="hero-stats">
                 <div class="stat-item"><strong>2</strong><span>Années SIO</span></div>
                 <div class="stat-item"><strong>3</strong><span>Langues</span></div>
@@ -45,10 +140,11 @@
         </div>
     </section>
 
+    <!-- COMPÉTENCES -->
     <section id="skills" class="skills-section" data-aos="fade-up">
-        <h3 class="section-title">Expertise Technique</h3>
+        <h3 class="section-title"><i class="fas fa-cog"></i> Expertise Technique</h3>
         <div class="skills-grid">
-            
+
             <div class="skill-flip-card">
                 <div class="skill-flip-inner">
                     <div class="skill-flip-front">
@@ -110,14 +206,15 @@
         </div>
     </section>
 
+    <!-- SYNTHÈSE -->
     <section id="synthese" class="synthese-section" data-aos="fade-up">
-        <h3 class="section-title">Tableau de Synthèse</h3>
+        <h3 class="section-title"><i class="fas fa-cog"></i> Tableau de Synthèse</h3>
         <div class="table-container">
             <table>
                 <thead>
                     <tr>
                         <th>Réalisation</th>
-                        <th>Cadre </th>
+                        <th>Cadre</th>
                         <th>Technologies</th>
                     </tr>
                 </thead>
@@ -140,16 +237,17 @@
                 </tbody>
             </table>
         </div>
-        
+
         <div style="text-align: center;" data-aos="fade-up" data-aos-delay="100">
-            <a href="https://docs.google.com/spreadsheets/d/1_da2pzecoIOiDFm0lJbDLipL6FeDHFwV/edit?usp=sharing&ouid=110008450094478547468&rtpof=true&sd=true" target="_blank" class="btn-more-projects">
+            <a href="https://docs.google.com/spreadsheets/d/1_da2pzecoIOiDFm0lJbDLipL6FeDHFwV/edit?usp=sharing&ouid=110008450094478547468&rtpof=true&sd=true" target="_blank" rel="noopener" class="btn-more-projects">
                 <i class="fas fa-table"></i> Voir le tableau complet sur Google Sheets
             </a>
         </div>
     </section>
 
+    <!-- PROJETS -->
     <section id="projects" class="projects-section">
-        <h3 class="section-title">Projets Récents</h3>
+        <h3 class="section-title"><i class="fas fa-cog"></i> Projets Récents</h3>
         <div class="projects-grid">
             <div class="project-card" data-aos="zoom-in">
                 <div class="project-info">
@@ -168,14 +266,15 @@
                 </div>
             </div>
         </div>
-        
+
         <div style="text-align: center;" data-aos="fade-up" data-aos-delay="300">
             <button id="openProjectsModal" class="btn-more-projects">
-                <i class="fab fa-github"></i> Explorer tous les dépôts 
+                <i class="fab fa-github"></i> Explorer tous les dépôts
             </button>
         </div>
     </section>
 
+    <!-- MODALE DÉPÔTS -->
     <div id="projectsModal" class="modal">
         <div class="modal-content">
             <span class="close-btn">&times;</span>
@@ -183,9 +282,9 @@
             <p style="color: var(--text-dim); font-size: 0.95rem; margin-bottom: 10px;">
                 Aperçu de mes travaux récents. Certains projets R&D (Recherche & Développement) nécessitent une autorisation d'accès.
             </p>
-            
+
             <div class="repo-grid">
-                
+
                 <div class="repo-card">
                     <div class="repo-header">
                         <h4 class="repo-title"><i class="far fa-folder-open"></i> Event-Analyzer</h4>
@@ -222,7 +321,7 @@
                     </div>
                 </div>
 
-                 <div class="repo-card">
+                <div class="repo-card">
                     <div class="repo-header">
                         <h4 class="repo-title"><i class="far fa-folder-open"></i> Portfolio-Vitrine</h4>
                         <span class="repo-badge public">Public</span>
@@ -238,37 +337,199 @@
         </div>
     </div>
 
-    <footer style="text-align: center; padding: 50px; color: var(--text-dim); border-top: 1px solid #222;">
+    <footer class="site-footer">
         <p>Alexey Popek • Lycée Ozenne</p>
-        <p style="font-size: 0.8rem; margin-top: 10px;">Contact : 06 02 11 88 74 • aliocha.popek@gmail.com </p>
+        <p class="footer-contact">Contact : 06 02 11 88 74 • aliocha.popek@gmail.com</p>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // Initialisation des animations au scroll
-        AOS.init({ duration: 1000, once: true });
+        // --- Écran de chargement ---
+        var loader = document.getElementById("loader");
+        var startTime = Date.now();
+        window.addEventListener("load", function () {
+            var wait = Math.max(0, 1200 - (Date.now() - startTime));
+            setTimeout(function () {
+                loader.classList.add("hidden");
+                AOS.init({ duration: 1000, once: true });
+            }, wait);
+        });
 
-        // Gestion de la modale
+        // --- Modale ---
         var modal = document.getElementById("projectsModal");
         var btn = document.getElementById("openProjectsModal");
         var span = document.getElementsByClassName("close-btn")[0];
 
-        btn.onclick = function() {
+        btn.onclick = function () {
             modal.style.display = "block";
-            document.body.style.overflow = "hidden"; // Empêche de scroller la page quand la modale est ouverte
-        }
-
-        span.onclick = function() {
+            document.body.style.overflow = "hidden";
+        };
+        span.onclick = function () {
             modal.style.display = "none";
             document.body.style.overflow = "auto";
-        }
-
-        window.onclick = function(event) {
+        };
+        window.onclick = function (event) {
             if (event.target == modal) {
                 modal.style.display = "none";
                 document.body.style.overflow = "auto";
             }
-        }
+        };
+
+        // --- Ascenseur steampunk ---
+        (function () {
+            var lift = document.getElementById("lift");
+            var head = lift.querySelector(".lift-head");
+            var shaft = document.getElementById("liftShaft");
+            var cabin = document.getElementById("liftCabin");
+            var display = document.getElementById("cabDisplay");
+            var needle = document.getElementById("gaugeNeedle");
+            var gaugeTxt = document.getElementById("gaugeTxt");
+            var ticks = document.getElementById("gaugeTicks");
+            var cogA = document.getElementById("cogA");
+            var cogB = document.getElementById("cogB");
+            var floors = Array.prototype.slice.call(lift.querySelectorAll(".lift-floor"));
+            var sections = floors.map(function (f) { return document.getElementById(f.dataset.target); });
+
+            var CAB_H = 76, TOP = 10, BOTTOM = 8;
+            var maxY = 0, curY = 0, lastPuff = 0, idleTimer, currentIdx = -1, moved = false;
+            var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            // graduations du manomètre (de -120° à +120°)
+            var NS = "http://www.w3.org/2000/svg";
+            for (var i = 0; i <= 24; i++) {
+                var a = (-120 + i * 10) * Math.PI / 180;
+                var major = i % 5 === 0;
+                var r1 = major ? 30 : 33.5, r2 = 37;
+                var ln = document.createElementNS(NS, "line");
+                ln.setAttribute("x1", 50 + r1 * Math.sin(a));
+                ln.setAttribute("y1", 50 - r1 * Math.cos(a));
+                ln.setAttribute("x2", 50 + r2 * Math.sin(a));
+                ln.setAttribute("y2", 50 - r2 * Math.cos(a));
+                ln.setAttribute("stroke", "#c9a15a");
+                ln.setAttribute("stroke-width", major ? 2 : 1);
+                ln.setAttribute("opacity", 0.85);
+                ticks.appendChild(ln);
+            }
+
+            function maxScroll() {
+                return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            }
+
+            function puff(parent, left, top, dx, dy, size) {
+                var p = document.createElement("span");
+                p.className = "puff";
+                p.style.left = left + "px";
+                p.style.top = top + "px";
+                p.style.setProperty("--dx", dx + "px");
+                p.style.setProperty("--dy", dy + "px");
+                if (size) { p.style.width = size + "px"; p.style.height = size + "px"; }
+                parent.appendChild(p);
+                p.addEventListener("animationend", function () { p.remove(); });
+            }
+
+            function sideSteam() {
+                var left = Math.random() < 0.5;
+                puff(shaft,
+                    left ? 2 + Math.random() * 10 : 72 + Math.random() * 10,
+                    TOP + curY + 40 + Math.random() * 26,
+                    (left ? -1 : 1) * (14 + Math.random() * 10),
+                    -(24 + Math.random() * 16));
+            }
+
+            function burst() {
+                for (var k = 0; k < 8; k++) {
+                    var left = k % 2 === 0;
+                    puff(shaft,
+                        left ? 0 + Math.random() * 10 : 74 + Math.random() * 10,
+                        TOP + curY + 30 + Math.random() * 40,
+                        (left ? -1 : 1) * (18 + Math.random() * 16),
+                        -(40 + Math.random() * 20),
+                        18 + Math.random() * 10);
+                }
+            }
+
+            // place chaque plaque d'étage à la hauteur de sa section
+            function layout() {
+                maxY = Math.max(0, shaft.clientHeight - CAB_H - TOP - BOTTOM);
+                floors.forEach(function (f, i) {
+                    var p = Math.min(1, sections[i].offsetTop / maxScroll());
+                    f.style.top = (TOP + p * maxY + CAB_H / 2) + "px";
+                });
+                update();
+            }
+
+            function update() {
+                var p = Math.min(1, window.scrollY / maxScroll());
+                curY = p * maxY;
+                cabin.style.transform = "translateY(" + curY + "px)";
+                shaft.style.setProperty("--y", curY + "px");
+
+                // manomètre + engrenages
+                needle.style.transform = "rotate(" + (-120 + 240 * p) + "deg)";
+                gaugeTxt.textContent = Math.round(p * 100) + "%";
+                cogA.style.transform = "rotate(" + (window.scrollY * 0.5) + "deg)";
+                cogB.style.transform = "rotate(" + (-window.scrollY * 0.8) + "deg)";
+
+                // étage actif
+                var ref = window.scrollY + window.innerHeight * 0.4, idx = 0;
+                sections.forEach(function (s, k) { if (s.offsetTop <= ref) idx = k; });
+                if (idx !== currentIdx) {
+                    currentIdx = idx;
+                    floors.forEach(function (f, k) { f.classList.toggle("active", k === idx); });
+                    display.textContent = floors[idx].dataset.code;
+                    if (moved) {
+                        floors[idx].classList.remove("ding");
+                        void floors[idx].offsetWidth;
+                        floors[idx].classList.add("ding");
+                        display.classList.remove("flash");
+                        void display.offsetWidth;
+                        display.classList.add("flash");
+                    }
+                }
+            }
+
+            var ticking = false;
+            window.addEventListener("scroll", function () {
+                if (!lift.offsetWidth) return;      // ascenseur masqué (petit écran)
+                moved = true;
+                if (!ticking) {
+                    window.requestAnimationFrame(function () {
+                        update();
+                        ticking = false;
+
+                        // portes fermées + vibration pendant le mouvement
+                        cabin.classList.remove("open");
+                        cabin.classList.add("moving");
+                        clearTimeout(idleTimer);
+                        idleTimer = setTimeout(function () {
+                            cabin.classList.add("open");
+                            cabin.classList.remove("moving");
+                            if (!reduceMotion) burst();   // jet de vapeur à l'arrivée
+                        }, 450);
+
+                        // vapeur sur les flancs (max 1 nuage toutes les 120 ms)
+                        var now = Date.now();
+                        if (!reduceMotion && now - lastPuff > 120) {
+                            lastPuff = now;
+                            sideSteam();
+                        }
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            // soupape du manomètre : petit filet de vapeur en continu
+            if (!reduceMotion) {
+                setInterval(function () {
+                    if (!lift.offsetWidth || document.hidden) return;
+                    puff(head, 36 + Math.random() * 8, -8, -(22 + Math.random() * 14), -(12 + Math.random() * 8), 10);
+                }, 1000);
+            }
+
+            window.addEventListener("resize", layout);
+            window.addEventListener("load", layout);
+            layout();
+        })();
     </script>
 </body>
 </html>
